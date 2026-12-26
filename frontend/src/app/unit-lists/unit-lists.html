@@ -1,0 +1,22 @@
+<main>
+  <h1>Liste D'unités</h1>
+  <p>Données d’exemple, en attendant le branchement au backend.</p>
+  <p>Liste d'unités disponible.</p>
+  <ul>
+    @for (unit of units(); track unit.id) {
+      <li>{{ unit.name }}</li>
+      <app-button label="Ajouter" (pressed)="addUnit(unit)" />
+    }
+  </ul>
+  <br>
+  <br>
+  <p>Liste d'unités dans l'armée.</p>
+  <ul>
+    @for (unit of unitInArmy(); track $index) {
+      <li>{{ unit.name }}</li>
+    } @empty {
+      <li>Aucune unité pour le moment.</li>
+    }
+  </ul>
+  <a routerLink="/">Menu principal </a>
+</main>
